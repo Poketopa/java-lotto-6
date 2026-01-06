@@ -1,7 +1,12 @@
 package lotto.controller;
 
+import java.math.BigInteger;
+import java.util.List;
+import lotto.domain.BonusNumber;
+import lotto.domain.WinningNumber;
 import lotto.util.LottoMaker;
 import lotto.util.LottoNumberParser;
+import lotto.util.WinningCalculator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -27,5 +32,11 @@ public class LottoController {
 
         LottoMaker.makeLotto(lottoAmount);
         outputView.printBoughtLotto();
+
+        WinningNumber winningNumber = new WinningNumber(inputView.inputWinningNumber());
+        BonusNumber bonusNumber = new BonusNumber(inputView.inputBonusNumber());
+
+        WinningCalculator.calculatePNL(winningNumber, bonusNumber);
+
     }
 }
