@@ -17,21 +17,25 @@ public class WinningCalculator {
         }
 
         for(Lotto lotto : LottoRepository.getLottos()){
-            int correctCount = 0;
-            boolean bonusCorrect = false;
-            for(Integer number : lotto.getNumbers()) {
-                if (winningNumber.contains(number)) {
-                    correctCount += 1;
-                }
-                if (bonusNumber.checkBonusNumber(number)) {
-                    bonusCorrect = true;
-                }
-            }
-            checkWinning(WinningMap.winningMap, correctCount, bonusCorrect);
+            checkWinning(winningNumber, bonusNumber, lotto);
         }
 
         long winningPrizeSum = calculateWinningPrize(WinningMap.winningMap);
         return winningPrizeSum;
+    }
+
+    private static void checkWinning(WinningNumber winningNumber, BonusNumber bonusNumber, Lotto lotto) {
+        int correctCount = 0;
+        boolean bonusCorrect = false;
+        for(Integer number : lotto.getNumbers()) {
+            if (winningNumber.contains(number)) {
+                correctCount += 1;
+            }
+            if (bonusNumber.checkBonusNumber(number)) {
+                bonusCorrect = true;
+            }
+        }
+        checkWinning(WinningMap.winningMap, correctCount, bonusCorrect);
     }
 
     private static long calculateWinningPrize(Map<Price, Integer> winningMap){
