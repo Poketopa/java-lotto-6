@@ -12,7 +12,7 @@ public class LottoRepository {
     }
 
     public static List<Lotto> getLottos(){
-        return Collections.unmodifiableList(lottos);
+        return (lottos);
     }
 
     public static int getSize(){
