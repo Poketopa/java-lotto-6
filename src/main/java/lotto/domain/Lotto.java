@@ -1,5 +1,7 @@
-package lotto;
+package lotto.domain;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Lotto {
@@ -16,5 +18,15 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> getNumbers(){
+        return Collections.unmodifiableList(numbers);
+    }
+
+    public List<String> getStringList(){
+        List<String> list = new ArrayList<>();
+        for(Integer num : numbers){
+            list.add(String.valueOf(num));
+        }
+        return list;
+    }
 }
