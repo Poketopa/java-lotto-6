@@ -33,10 +33,29 @@ public class LottoController {
         LottoMaker.makeLotto(lottoAmount);
         outputView.printBoughtLotto();
 
-        WinningNumber winningNumber = new WinningNumber(inputView.inputWinningNumber());
-        BonusNumber bonusNumber = new BonusNumber(inputView.inputBonusNumber());
+        WinningNumber winningNumber;
+        BonusNumber bonusNumber;
+        while(true){
+            try{
+                winningNumber = new WinningNumber(inputView.inputWinningNumber());
+                break;
+            } catch(IllegalArgumentException e){
+                outputView.printWinnigNumberError();
+            }
+        }
 
-        WinningCalculator.calculatePNL(winningNumber, bonusNumber);
+        while(true){
+            try{
+                bonusNumber = new BonusNumber(inputView.inputBonusNumber(), winningNumber);
+                break;
+            } catch(IllegalArgumentException e){
+                outputView.printBonusNumberError();
+            }
+        }
+        long winnigSum = WinningCalculator.calculatePNL(winningNumber, bonusNumber);
 
+        String profitRate = WinningCalculator.calculateWinnigRate(lottoAmount, winnigSum);
+
+        outputView.printResult(profitRate);
     }
 }
